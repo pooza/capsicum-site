@@ -85,11 +85,11 @@ v2.0 より、タイムラインを列として横に並べて表示できます
 - チャンネルを探す・フォローする・作る・編集することができます（Misskey・v2.8〜）。
 - 本文のリンクを、専用アプリで開けます。サービスごとに、ブラウザで開くように変えられます（iOS・Android・v2.8〜）。
 - Play を「いつもの」（自分の Play といいねした Play）から開けます。検索と、自分の Play の削除もできます（Misskey・v2.9〜）。
-- アイコンデコレーションを選んで付け外しできます（Misskey・v2.9〜）。位置・角度・左右反転も調整できます（v2.11〜）。
+- アイコンデコレーションを選んで付け外しできます（Misskey・v2.9〜）。位置・角度・左右反転も調整できます（v2.11〜）。実況のために付いたデコを見分けて外せます（対応したサーバーのみ・v2.15〜）。
 - アンテナを作る・編集する・削除することができます（Misskey・v2.10〜）。
 - ギャラリーを「人気 / 新着」で眺められ、投稿にいいねできます（Misskey・v2.14〜）。
 - 引用の中のリンクとプレビューカードを、そのまま押して開けます（v2.10〜）。
-- クリップを作る・編集する・削除することができます。投稿のメニューから、クリップに入れたり外したりもできます（Misskey・v2.11〜）。
+- クリップを作る・編集する・削除することができます。投稿のメニューから、クリップに入れたり外したりもできます（Misskey・v2.11〜）。ほかの人のクリップを見て、お気に入りに追加できます（v2.15〜）。
 - [プッシュ通知](/push-notification)
 
 ### 独自機能
@@ -147,18 +147,19 @@ Pleroma 系（Akkoma）のサーバーは、Mastodon と共通の API の範囲�
 
 ## 最新リリース
 
-**v2.14.0**（2026-11-23）では、プッシュ通知をアカウントごとにオン / オフできるようになり、複数のアカウントを使っているときは、通知の見出しにどのアカウント宛てかを添えるようにしました。全 5 プラットフォーム（iOS・Android・macOS・Windows・Linux）で公開済みです。
+**v2.15.0**（2026-11-28）では、Mastodon 系のサーバーで、プッシュ通知を通知の種類ごとにオン / オフできるようになりました。Misskey では、ほかの人のクリップを見てお気に入りに追加できます。全 5 プラットフォーム（iOS・Android・macOS・Windows・Linux）で公開済みです。
 
-- **プッシュ通知のオン / オフ**: 「設定 → プッシュ通知」の各アカウントの行で切り替えられます（[プッシュ通知について](/push-notification)）。
-- **通知の宛先**: 複数のアカウントを登録しているとき、通知の見出しに宛先のアカウントを添えます。
-- **アカウントの削除**: アプリからアカウントを削除したとき、サーバーの「連携アプリ」からも capsicum の承認を取り消すようにしました。
-- **デッキ**: 広い幅でも列の一覧を出せる設定（既定はオフ）と、列の一覧から「ロックしていない列を閉じる」を加えました。
-- **Misskey のギャラリー**: 「人気 / 新着」を切り替えて眺められ、投稿にいいねできます。
-- **Linux**: キーリングがロックされていると、60 秒ごとに解除の画面が出ていた問題を直しました。
+**Misskey のアカウントは、一度ログインし直してください。** クリップのお気に入りに新しい権限が要ります。
+
+- **プッシュ通知の種類ごとのオン / オフ**（Mastodon）: 「設定 → プッシュ通知」の各アカウントの「受け取る通知の種類」で選べます（[プッシュ通知について](/push-notification)）。
+- **クリップ**（Misskey）: プロフィールに「クリップ」のタブを加えました。お気に入りにしたクリップは、メニューのクリップの一覧から開けます。
+- **実況のために付いたデコ**（Misskey）: デコの画面で見分けられ、番組の終わりを待たずに外せます（対応したサーバーのみ）。
+- **お知らせボット**: 自分のサーバーのお知らせボットのフォローを保つようにしました。プロフィールからは解除できません。
+- ほかに、プロフィールの操作の途中で画面を閉じると落ちることがあった問題などを直しました。
 
 2.0 はメジャーアップデートで、デッキ表示（マルチカラム）・[プリセットサーバー](/preset-servers)以外への[プッシュ通知](/push-notification)・添付画像のレイヤー編集の 3 つを加えています。
 
-すべての変更は GitHub のリリースページ（[v2.14.0](https://github.com/pooza/capsicum/releases/tag/v2.14.0) / [v2.13.0](https://github.com/pooza/capsicum/releases/tag/v2.13.0) / [v2.12.0](https://github.com/pooza/capsicum/releases/tag/v2.12.0) / [v2.11.0](https://github.com/pooza/capsicum/releases/tag/v2.11.0) / [v2.10.0](https://github.com/pooza/capsicum/releases/tag/v2.10.0) / [v2.9.0](https://github.com/pooza/capsicum/releases/tag/v2.9.0) / [v2.8.1](https://github.com/pooza/capsicum/releases/tag/v2.8.1) / [v2.8.0](https://github.com/pooza/capsicum/releases/tag/v2.8.0) / [v2.7.0](https://github.com/pooza/capsicum/releases/tag/v2.7.0) / [v2.6.0](https://github.com/pooza/capsicum/releases/tag/v2.6.0) / [v2.5.0](https://github.com/pooza/capsicum/releases/tag/v2.5.0) / [v2.4.1](https://github.com/pooza/capsicum/releases/tag/v2.4.1) / [v2.4.0](https://github.com/pooza/capsicum/releases/tag/v2.4.0) / [v2.3.0](https://github.com/pooza/capsicum/releases/tag/v2.3.0) / [v2.2.0](https://github.com/pooza/capsicum/releases/tag/v2.2.0) / [v2.1.0](https://github.com/pooza/capsicum/releases/tag/v2.1.0) / [v2.0.0](https://github.com/pooza/capsicum/releases/tag/v2.0.0)）にあります。
+すべての変更は GitHub のリリースページ（[v2.15.0](https://github.com/pooza/capsicum/releases/tag/v2.15.0) / [v2.14.0](https://github.com/pooza/capsicum/releases/tag/v2.14.0) / [v2.13.0](https://github.com/pooza/capsicum/releases/tag/v2.13.0) / [v2.12.0](https://github.com/pooza/capsicum/releases/tag/v2.12.0) / [v2.11.0](https://github.com/pooza/capsicum/releases/tag/v2.11.0) / [v2.10.0](https://github.com/pooza/capsicum/releases/tag/v2.10.0) / [v2.9.0](https://github.com/pooza/capsicum/releases/tag/v2.9.0) / [v2.8.1](https://github.com/pooza/capsicum/releases/tag/v2.8.1) / [v2.8.0](https://github.com/pooza/capsicum/releases/tag/v2.8.0) / [v2.7.0](https://github.com/pooza/capsicum/releases/tag/v2.7.0) / [v2.6.0](https://github.com/pooza/capsicum/releases/tag/v2.6.0) / [v2.5.0](https://github.com/pooza/capsicum/releases/tag/v2.5.0) / [v2.4.1](https://github.com/pooza/capsicum/releases/tag/v2.4.1) / [v2.4.0](https://github.com/pooza/capsicum/releases/tag/v2.4.0) / [v2.3.0](https://github.com/pooza/capsicum/releases/tag/v2.3.0) / [v2.2.0](https://github.com/pooza/capsicum/releases/tag/v2.2.0) / [v2.1.0](https://github.com/pooza/capsicum/releases/tag/v2.1.0) / [v2.0.0](https://github.com/pooza/capsicum/releases/tag/v2.0.0)）にあります。
 
 ### ダウンロード
 
