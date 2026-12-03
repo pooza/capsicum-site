@@ -40,11 +40,11 @@ capsicum の開発動機の中心にあるのは、[プリセットサーバー]
 
 v2.0 より、タイムラインを列として横に並べて表示できます。
 
-- ホーム・ローカル・ハッシュタグ・リスト・通知・検索・スレッド・プロフィールなどを、好きな順に並べられます。
+- ホーム・ローカル・ハッシュタグ・カスタムフィード（リスト）・通知・検索・スレッド・プロフィールなどを、好きな順に並べられます。
 - 列ごとにアカウントを割り当てられるので、別のアカウント・別のサーバーのタイムラインを並べて眺められます。
 - スマートフォンの画面幅でも利用できます。列は横にスワイプして送るほか、列の一覧から直接移動できます。
 - 最後に見ていた列と、デッキ表示 / タブ表示のどちらを開いていたかを覚えています（v2.1〜）。
-- タブ表示と同じドロワー（メニュー）から、ブックマーク・リスト・予約投稿などへ届きます。列をロックして、うっかり閉じないようにもできます（v2.2〜）。
+- タブ表示と同じドロワー（メニュー）から、保存した投稿・カスタムフィード（Misskey ではお気に入り・リスト）・予約投稿などへ届きます。列をロックして、うっかり閉じないようにもできます（v2.2〜）。
 - 列の中を縦にスクロールすると、その列にフォーカスが移ります。読んでいた列のアカウントで、そのまま簡易投稿バーから書けます（v2.5〜）。
 - 投稿画面と簡易投稿バーの入力欄に、投稿先のサーバー名が出ます。複数のアカウントを使っていても、送る前に投稿先を確かめられます（v2.5〜）。サーバーのアイコン（favicon）でも見分けられます（v2.6〜）。
 - ライブ更新が止まった列には、帯と「再接続」ボタンが出ます。見ていない列が止まっていても気付けます（v2.7〜）。
@@ -76,7 +76,7 @@ v2.0 より、タイムラインを列として横に並べて表示できます
 - 削除して再編集
   - 元の投稿の設定（返信先・公開範囲・「ローカルのみ」・言語・投票・引用の許可）を引き継いで書き直せます。
 - 一覧と管理
-  - ブロック・ミュート、フォローリクエスト、フォロー中のハッシュタグ、お気に入り、引用など、これまで WebUI を開く必要のあった一覧をアプリ内で確認・操作できます（一部は Mastodon のみ）。
+  - ブロック・ミュート、フォローリクエスト、フォロー中のハッシュタグ、いいね、保存した投稿、引用など、これまで WebUI を開く必要のあった一覧をアプリ内で確認・操作できます（一部は Mastodon のみ）。
 - 相手と投稿の状態が分かる表示
   - 引っ越し済み・凍結・サイレンスされたアカウントに印が出ます。フォローしているのに投稿が届かない相手を、プロフィールを開いた時点で見分けられます。
   - 編集された投稿には鉛筆のアイコンが出ます。
@@ -147,19 +147,17 @@ Pleroma 系（Akkoma）のサーバーは、Mastodon と共通の API の範囲�
 
 ## 最新リリース
 
-**v2.15.0**（2026-11-28）では、Mastodon 系のサーバーで、プッシュ通知を通知の種類ごとにオン / オフできるようになりました。Misskey では、ほかの人のクリップを見てお気に入りに追加できます。全 5 プラットフォーム（iOS・Android・macOS・Windows・Linux）で公開済みです。
+**v2.16.0**（2026-12-03）では、Mastodon 5.0 に合わせて、Mastodon の呼び名とアカウントのアイコンの形をそろえました。Android と Windows のストア版でも、新しいバージョンが出たら知らせるようにしました。全 5 プラットフォーム（iOS・Android・macOS・Windows・Linux）で公開済みです。
 
-**Misskey のアカウントは、一度ログインし直してください。** クリップのお気に入りに新しい権限が要ります。
-
-- **プッシュ通知の種類ごとのオン / オフ**（Mastodon）: 「設定 → プッシュ通知」の各アカウントの「受け取る通知の種類」で選べます（[プッシュ通知について](/push-notification)）。
-- **クリップ**（Misskey）: プロフィールに「クリップ」のタブを加えました。お気に入りにしたクリップは、メニューのクリップの一覧から開けます。
-- **実況のために付いたデコ**（Misskey）: デコの画面で見分けられ、番組の終わりを待たずに外せます（対応したサーバーのみ）。
-- **お知らせボット**: 自分のサーバーのお知らせボットのフォローを保つようにしました。プロフィールからは解除できません。
-- ほかに、プロフィールの操作の途中で画面を閉じると落ちることがあった問題などを直しました。
+- **Mastodon 5.0 の呼び名**（Mastodon・Akkoma）: 「お気に入り」は「いいね」、「ブックマーク」は「投稿を保存」、「リスト」は「カスタムフィード」になりました。
+- **アカウントのアイコンの形**: Mastodon でも既定で丸にしました。「設定 → テーマ → アカウントアイコンの形状」で、どのアカウントでも「自動」「丸」「角」を選べます。
+- **新しいバージョンのお知らせ**（Android・Windows のストア版）: 起動したときにストアに新しいバージョンがあれば知らせます。設定の「起動時に新しいバージョンを確認」でオフにできます。
+- **すべてのお知らせ**（デッキ）: お知らせにリアクションを付け外しできます（Mastodon）。応答の遅いサーバーがあっても、ほかのサーバーのお知らせを先に読めます。
+- ほかに、Misskey の自分のプロフィールから「デコる」を開けるようにしたほか、ほかのサーバーの投稿で、いいね・ブーストした人の一覧が空に出ていた問題などを直しました。
 
 2.0 はメジャーアップデートで、デッキ表示（マルチカラム）・[プリセットサーバー](/preset-servers)以外への[プッシュ通知](/push-notification)・添付画像のレイヤー編集の 3 つを加えています。
 
-すべての変更は GitHub のリリースページ（[v2.15.0](https://github.com/pooza/capsicum/releases/tag/v2.15.0) / [v2.14.0](https://github.com/pooza/capsicum/releases/tag/v2.14.0) / [v2.13.0](https://github.com/pooza/capsicum/releases/tag/v2.13.0) / [v2.12.0](https://github.com/pooza/capsicum/releases/tag/v2.12.0) / [v2.11.0](https://github.com/pooza/capsicum/releases/tag/v2.11.0) / [v2.10.0](https://github.com/pooza/capsicum/releases/tag/v2.10.0) / [v2.9.0](https://github.com/pooza/capsicum/releases/tag/v2.9.0) / [v2.8.1](https://github.com/pooza/capsicum/releases/tag/v2.8.1) / [v2.8.0](https://github.com/pooza/capsicum/releases/tag/v2.8.0) / [v2.7.0](https://github.com/pooza/capsicum/releases/tag/v2.7.0) / [v2.6.0](https://github.com/pooza/capsicum/releases/tag/v2.6.0) / [v2.5.0](https://github.com/pooza/capsicum/releases/tag/v2.5.0) / [v2.4.1](https://github.com/pooza/capsicum/releases/tag/v2.4.1) / [v2.4.0](https://github.com/pooza/capsicum/releases/tag/v2.4.0) / [v2.3.0](https://github.com/pooza/capsicum/releases/tag/v2.3.0) / [v2.2.0](https://github.com/pooza/capsicum/releases/tag/v2.2.0) / [v2.1.0](https://github.com/pooza/capsicum/releases/tag/v2.1.0) / [v2.0.0](https://github.com/pooza/capsicum/releases/tag/v2.0.0)）にあります。
+すべての変更は GitHub のリリースページ（[v2.16.0](https://github.com/pooza/capsicum/releases/tag/v2.16.0) / [v2.15.0](https://github.com/pooza/capsicum/releases/tag/v2.15.0) / [v2.14.0](https://github.com/pooza/capsicum/releases/tag/v2.14.0) / [v2.13.0](https://github.com/pooza/capsicum/releases/tag/v2.13.0) / [v2.12.0](https://github.com/pooza/capsicum/releases/tag/v2.12.0) / [v2.11.0](https://github.com/pooza/capsicum/releases/tag/v2.11.0) / [v2.10.0](https://github.com/pooza/capsicum/releases/tag/v2.10.0) / [v2.9.0](https://github.com/pooza/capsicum/releases/tag/v2.9.0) / [v2.8.1](https://github.com/pooza/capsicum/releases/tag/v2.8.1) / [v2.8.0](https://github.com/pooza/capsicum/releases/tag/v2.8.0) / [v2.7.0](https://github.com/pooza/capsicum/releases/tag/v2.7.0) / [v2.6.0](https://github.com/pooza/capsicum/releases/tag/v2.6.0) / [v2.5.0](https://github.com/pooza/capsicum/releases/tag/v2.5.0) / [v2.4.1](https://github.com/pooza/capsicum/releases/tag/v2.4.1) / [v2.4.0](https://github.com/pooza/capsicum/releases/tag/v2.4.0) / [v2.3.0](https://github.com/pooza/capsicum/releases/tag/v2.3.0) / [v2.2.0](https://github.com/pooza/capsicum/releases/tag/v2.2.0) / [v2.1.0](https://github.com/pooza/capsicum/releases/tag/v2.1.0) / [v2.0.0](https://github.com/pooza/capsicum/releases/tag/v2.0.0)）にあります。
 
 ### ダウンロード
 
