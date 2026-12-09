@@ -147,17 +147,16 @@ Pleroma 系（Akkoma）のサーバーは、Mastodon と共通の API の範囲�
 
 ## 最新リリース
 
-**v2.16.0**（2026-12-03）では、Mastodon 5.0 に合わせて、Mastodon の呼び名とアカウントのアイコンの形をそろえました。Android と Windows のストア版でも、新しいバージョンが出たら知らせるようにしました。全 5 プラットフォーム（iOS・Android・macOS・Windows・Linux）で公開済みです。
+**v2.17.0**（2026-12-09）では、Akkoma への対応を進めました。公開範囲の「ローカルのみ」が使えるようになり、Akkoma で動かなかった・誤って出ていたところを直しました。App Store 版の iPhone / iPad / Mac でも、新しいバージョンが出たら知らせるようにしました。全 5 プラットフォーム（iOS・Android・macOS・Windows・Linux）で公開済みです。
 
-- **Mastodon 5.0 の呼び名**（Mastodon・Akkoma）: 「お気に入り」は「いいね」、「ブックマーク」は「投稿を保存」、「リスト」は「カスタムフィード」になりました。
-- **アカウントのアイコンの形**: Mastodon でも既定で丸にしました。「設定 → テーマ → アカウントアイコンの形状」で、どのアカウントでも「自動」「丸」「角」を選べます。
-- **新しいバージョンのお知らせ**（Android・Windows のストア版）: 起動したときにストアに新しいバージョンがあれば知らせます。設定の「起動時に新しいバージョンを確認」でオフにできます。
-- **すべてのお知らせ**（デッキ）: お知らせにリアクションを付け外しできます（Mastodon）。応答の遅いサーバーがあっても、ほかのサーバーのお知らせを先に読めます。
-- ほかに、Misskey の自分のプロフィールから「デコる」を開けるようにしたほか、ほかのサーバーの投稿で、いいね・ブーストした人の一覧が空に出ていた問題などを直しました。
+- **公開範囲「ローカルのみ」**（Akkoma）: 投稿・返信・引用・下書きで選べます。以前は Akkoma の「ローカル限定」の投稿を「公開」と読んでいたため、返信や「削除して再編集」で連合に出てしまうことがありました。
+- **フィルター**（Akkoma）: サーバーに登録されているフィルターを読み込んで、投稿の表示に当てます。capsicum からのフィルターの作成・変更は、次の版で対応する予定です。
+- **新しいバージョンのお知らせ**（App Store 版）: 起動したときに App Store に新しいバージョンがあれば知らせます。設定の「起動時に新しいバージョンを確認」でオフにできます。
+- ほかに、簡易投稿バーが投稿の既定の公開範囲を使わず常に「公開」で送っていた問題や、新しいバージョンのお知らせが時間がたっても消えなかった問題などを直しました。
 
 2.0 はメジャーアップデートで、デッキ表示（マルチカラム）・[プリセットサーバー](/preset-servers)以外への[プッシュ通知](/push-notification)・添付画像のレイヤー編集の 3 つを加えています。
 
-すべての変更は GitHub のリリースページ（[v2.16.0](https://github.com/pooza/capsicum/releases/tag/v2.16.0) / [v2.15.0](https://github.com/pooza/capsicum/releases/tag/v2.15.0) / [v2.14.0](https://github.com/pooza/capsicum/releases/tag/v2.14.0) / [v2.13.0](https://github.com/pooza/capsicum/releases/tag/v2.13.0) / [v2.12.0](https://github.com/pooza/capsicum/releases/tag/v2.12.0) / [v2.11.0](https://github.com/pooza/capsicum/releases/tag/v2.11.0) / [v2.10.0](https://github.com/pooza/capsicum/releases/tag/v2.10.0) / [v2.9.0](https://github.com/pooza/capsicum/releases/tag/v2.9.0) / [v2.8.1](https://github.com/pooza/capsicum/releases/tag/v2.8.1) / [v2.8.0](https://github.com/pooza/capsicum/releases/tag/v2.8.0) / [v2.7.0](https://github.com/pooza/capsicum/releases/tag/v2.7.0) / [v2.6.0](https://github.com/pooza/capsicum/releases/tag/v2.6.0) / [v2.5.0](https://github.com/pooza/capsicum/releases/tag/v2.5.0) / [v2.4.1](https://github.com/pooza/capsicum/releases/tag/v2.4.1) / [v2.4.0](https://github.com/pooza/capsicum/releases/tag/v2.4.0) / [v2.3.0](https://github.com/pooza/capsicum/releases/tag/v2.3.0) / [v2.2.0](https://github.com/pooza/capsicum/releases/tag/v2.2.0) / [v2.1.0](https://github.com/pooza/capsicum/releases/tag/v2.1.0) / [v2.0.0](https://github.com/pooza/capsicum/releases/tag/v2.0.0)）にあります。
+すべての変更は GitHub のリリースページ（[v2.17.0](https://github.com/pooza/capsicum/releases/tag/v2.17.0) / [v2.16.0](https://github.com/pooza/capsicum/releases/tag/v2.16.0) / [v2.15.0](https://github.com/pooza/capsicum/releases/tag/v2.15.0) / [v2.14.0](https://github.com/pooza/capsicum/releases/tag/v2.14.0) / [v2.13.0](https://github.com/pooza/capsicum/releases/tag/v2.13.0) / [v2.12.0](https://github.com/pooza/capsicum/releases/tag/v2.12.0) / [v2.11.0](https://github.com/pooza/capsicum/releases/tag/v2.11.0) / [v2.10.0](https://github.com/pooza/capsicum/releases/tag/v2.10.0) / [v2.9.0](https://github.com/pooza/capsicum/releases/tag/v2.9.0) / [v2.8.1](https://github.com/pooza/capsicum/releases/tag/v2.8.1) / [v2.8.0](https://github.com/pooza/capsicum/releases/tag/v2.8.0) / [v2.7.0](https://github.com/pooza/capsicum/releases/tag/v2.7.0) / [v2.6.0](https://github.com/pooza/capsicum/releases/tag/v2.6.0) / [v2.5.0](https://github.com/pooza/capsicum/releases/tag/v2.5.0) / [v2.4.1](https://github.com/pooza/capsicum/releases/tag/v2.4.1) / [v2.4.0](https://github.com/pooza/capsicum/releases/tag/v2.4.0) / [v2.3.0](https://github.com/pooza/capsicum/releases/tag/v2.3.0) / [v2.2.0](https://github.com/pooza/capsicum/releases/tag/v2.2.0) / [v2.1.0](https://github.com/pooza/capsicum/releases/tag/v2.1.0) / [v2.0.0](https://github.com/pooza/capsicum/releases/tag/v2.0.0)）にあります。
 
 ### ダウンロード
 
