@@ -47,7 +47,7 @@ For child safety concerns about capsicum, including reports of CSAE or CSAM, ple
 CSAE・CSAM の報告を含め、capsicum の子どもの安全に関するご連絡は、デベロッパーまでお寄せください。
 
 - Contact person / 担当: 小石達也 (Tatsuya Koishi)
-- Email / メール: [info@b-shock.co.jp](mailto:info@b-shock.co.jp)
+- Email / メール: [support@shrieker.net](mailto:support@shrieker.net)
 
 For concerns about content on a specific server, you can also contact that server's administrator directly.
 
