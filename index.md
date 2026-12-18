@@ -71,7 +71,7 @@ v2.0 より、タイムラインを列として横に並べて表示できます
 - 複数ハッシュタグの条件つきタイムライン（Mastodon「上級者」WebUIの機能）
   - 「すべて含む」「いずれかを含む」「含まない」を組み合わせられます（v2.2〜）。
 - 会話（スレッド）のミュート、特定の相手のブースト / リノートだけのミュート（v2.2〜）
-- フィルター（Mastodon）・ワードミュート（Misskey）の作成・編集（v2.3〜）
+- フィルター（Mastodon・Akkoma は v2.18〜）・ワードミュート（Misskey）の作成・編集（v2.3〜）
   - Mastodon のフィルターは、設定した適用先（ホーム・通知・公開タイムラインなど）でだけ効きます。
 - 削除して再編集
   - 元の投稿の設定（返信先・公開範囲・「ローカルのみ」・言語・投票・引用の許可）を引き継いで書き直せます。
@@ -90,6 +90,8 @@ v2.0 より、タイムラインを列として横に並べて表示できます
 - ギャラリーを「人気 / 新着」で眺められ、投稿にいいねできます（Misskey・v2.14〜）。
 - 引用の中のリンクとプレビューカードを、そのまま押して開けます（v2.10〜）。
 - クリップを作る・編集する・削除することができます。投稿のメニューから、クリップに入れたり外したりもできます（Misskey・v2.11〜）。ほかの人のクリップを見て、お気に入りに追加できます（v2.15〜）。
+- 絵文字リアクションを付けられます（Misskey・Akkoma は v2.18〜）。
+- Wrapstodon（年間まとめ）を開けます（Mastodon・v2.18〜）。
 - [プッシュ通知](/push-notification)
 
 ### 独自機能
@@ -136,7 +138,7 @@ capsicum は最新の Mastodon / Misskey の API に対して実装していま�
 
 フォーク（Mastodon / Misskey の派生ソフトウェア）についても、本家 API との互換性を維持するのはフォーク側の責任です。capsicum 側でフォーク固有の対応は行いません。
 
-Pleroma 系（Akkoma）のサーバーは、Mastodon と共通の API の範囲で使えるようにしています（v2.12〜・プッシュ通知は v2.13〜）。Akkoma 独自の機能（絵文字リアクションなど）は、今後段階的に対応していく予定です。
+Pleroma 系（Akkoma）のサーバーは、Mastodon と共通の API の範囲で使えるようにしています（v2.12〜・プッシュ通知は v2.13〜）。絵文字リアクションやフィルターの作成にも対応しました（v2.18〜）。ほかの Akkoma 独自の機能にも、段階的に対応していく予定です。
 
 ## 開発について
 
@@ -147,16 +149,17 @@ Pleroma 系（Akkoma）のサーバーは、Mastodon と共通の API の範囲�
 
 ## 最新リリース
 
-**v2.17.0**（2026-12-09）では、Akkoma への対応を進めました。公開範囲の「ローカルのみ」が使えるようになり、Akkoma で動かなかった・誤って出ていたところを直しました。App Store 版の iPhone / iPad / Mac でも、新しいバージョンが出たら知らせるようにしました。全 5 プラットフォーム（iOS・Android・macOS・Windows・Linux）で公開済みです。
+**v2.18.0**（2026-12-18）では、Akkoma で絵文字リアクションを付けて、見られるようになりました。フィルターも capsicum から作れるようになりました。デフォルトハッシュタグのあるサーバーでは、ローカルのタイムラインを「このコミュニティ」と呼ぶようにしました。全 5 プラットフォーム（iOS・Android・macOS・Windows・Linux）で公開済みです。
 
-- **公開範囲「ローカルのみ」**（Akkoma）: 投稿・返信・引用・下書きで選べます。以前は Akkoma の「ローカル限定」の投稿を「公開」と読んでいたため、返信や「削除して再編集」で連合に出てしまうことがありました。
-- **フィルター**（Akkoma）: サーバーに登録されているフィルターを読み込んで、投稿の表示に当てます。capsicum からのフィルターの作成・変更は、次の版で対応する予定です。
-- **新しいバージョンのお知らせ**（App Store 版）: 起動したときに App Store に新しいバージョンがあれば知らせます。設定の「起動時に新しいバージョンを確認」でオフにできます。
-- ほかに、簡易投稿バーが投稿の既定の公開範囲を使わず常に「公開」で送っていた問題や、新しいバージョンのお知らせが時間がたっても消えなかった問題などを直しました。
+- **絵文字リアクション**（Akkoma）: 投稿にリアクションを付ける・外す、誰が付けたかを見る、通知とプッシュ通知を受け取る、ができます。
+- **フィルター**（Akkoma）: capsicum から作成・変更・削除できます。Web の設定の「単語フィルタ」も読み込んで、当たった投稿を隠します。
+- **「このコミュニティ（#タグ）」**: [プリセットサーバー](/preset-servers)のように、デフォルトハッシュタグを使っているサーバーのローカルタイムラインの呼び名です。
+- **Wrapstodon（年間まとめ）**（Mastodon）: まとめが作れる時期は、ドロワーから開けます。「年間まとめ」の通知をタップしても開きます。
+- ほかに、フィルターを自分の投稿に当てないようにし、デスクトップ版で Akkoma の 2 つめのアカウントを足せなかった問題などを直しました。
 
 2.0 はメジャーアップデートで、デッキ表示（マルチカラム）・[プリセットサーバー](/preset-servers)以外への[プッシュ通知](/push-notification)・添付画像のレイヤー編集の 3 つを加えています。
 
-すべての変更は GitHub のリリースページ（[v2.17.0](https://github.com/pooza/capsicum/releases/tag/v2.17.0) / [v2.16.0](https://github.com/pooza/capsicum/releases/tag/v2.16.0) / [v2.15.0](https://github.com/pooza/capsicum/releases/tag/v2.15.0) / [v2.14.0](https://github.com/pooza/capsicum/releases/tag/v2.14.0) / [v2.13.0](https://github.com/pooza/capsicum/releases/tag/v2.13.0) / [v2.12.0](https://github.com/pooza/capsicum/releases/tag/v2.12.0) / [v2.11.0](https://github.com/pooza/capsicum/releases/tag/v2.11.0) / [v2.10.0](https://github.com/pooza/capsicum/releases/tag/v2.10.0) / [v2.9.0](https://github.com/pooza/capsicum/releases/tag/v2.9.0) / [v2.8.1](https://github.com/pooza/capsicum/releases/tag/v2.8.1) / [v2.8.0](https://github.com/pooza/capsicum/releases/tag/v2.8.0) / [v2.7.0](https://github.com/pooza/capsicum/releases/tag/v2.7.0) / [v2.6.0](https://github.com/pooza/capsicum/releases/tag/v2.6.0) / [v2.5.0](https://github.com/pooza/capsicum/releases/tag/v2.5.0) / [v2.4.1](https://github.com/pooza/capsicum/releases/tag/v2.4.1) / [v2.4.0](https://github.com/pooza/capsicum/releases/tag/v2.4.0) / [v2.3.0](https://github.com/pooza/capsicum/releases/tag/v2.3.0) / [v2.2.0](https://github.com/pooza/capsicum/releases/tag/v2.2.0) / [v2.1.0](https://github.com/pooza/capsicum/releases/tag/v2.1.0) / [v2.0.0](https://github.com/pooza/capsicum/releases/tag/v2.0.0)）にあります。
+すべての変更は GitHub のリリースページ（[v2.18.0](https://github.com/pooza/capsicum/releases/tag/v2.18.0) / [v2.17.0](https://github.com/pooza/capsicum/releases/tag/v2.17.0) / [v2.16.0](https://github.com/pooza/capsicum/releases/tag/v2.16.0) / [v2.15.0](https://github.com/pooza/capsicum/releases/tag/v2.15.0) / [v2.14.0](https://github.com/pooza/capsicum/releases/tag/v2.14.0) / [v2.13.0](https://github.com/pooza/capsicum/releases/tag/v2.13.0) / [v2.12.0](https://github.com/pooza/capsicum/releases/tag/v2.12.0) / [v2.11.0](https://github.com/pooza/capsicum/releases/tag/v2.11.0) / [v2.10.0](https://github.com/pooza/capsicum/releases/tag/v2.10.0) / [v2.9.0](https://github.com/pooza/capsicum/releases/tag/v2.9.0) / [v2.8.1](https://github.com/pooza/capsicum/releases/tag/v2.8.1) / [v2.8.0](https://github.com/pooza/capsicum/releases/tag/v2.8.0) / [v2.7.0](https://github.com/pooza/capsicum/releases/tag/v2.7.0) / [v2.6.0](https://github.com/pooza/capsicum/releases/tag/v2.6.0) / [v2.5.0](https://github.com/pooza/capsicum/releases/tag/v2.5.0) / [v2.4.1](https://github.com/pooza/capsicum/releases/tag/v2.4.1) / [v2.4.0](https://github.com/pooza/capsicum/releases/tag/v2.4.0) / [v2.3.0](https://github.com/pooza/capsicum/releases/tag/v2.3.0) / [v2.2.0](https://github.com/pooza/capsicum/releases/tag/v2.2.0) / [v2.1.0](https://github.com/pooza/capsicum/releases/tag/v2.1.0) / [v2.0.0](https://github.com/pooza/capsicum/releases/tag/v2.0.0)）にあります。
 
 ### ダウンロード
 
