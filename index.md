@@ -189,7 +189,9 @@ v2.0 で、予告していた 3 つの柱（デッキ表示・添付画像のレ
 
 ## コミュニティ
 
-capsicum についてのご意見・ご要望・不具合報告は、[PieFed コミュニティ](https://pf.korako.me/c/capsicum)で受け付けています。
+capsicum についてのご意見・ご要望・不具合報告は、[問い合わせフォーム](https://contact.capsicum.shrieker.net)からお送りください。ユーザー登録は不要です。
+
+Fediverse のアカウントをお持ちの方は、[PieFed コミュニティ](https://pf.korako.me/c/capsicum)でも受け付けています。
 
 Fediverse 上の任意のアカウントから `@capsicum@pf.korako.me` にメンションすると、コミュニティに投稿が届きます。[mulukhiya-toot-proxy](https://github.com/pooza/mulukhiya-toot-proxy)（モロヘイヤ）導入済みサーバーでは、このメンションに対して自動的に `#capsicum` ハッシュタグが付与されます。
 
